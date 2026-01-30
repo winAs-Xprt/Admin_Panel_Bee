@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer & Delivery Management - BEE Admin Panel</title>
+    <link rel="stylesheet" href="styles/customers.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🐝</span>
+                    <span class="logo-text">BEE Admin</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">📁</span>
+                    <span class="menu-text">Categories</span>
+                </a>
+                <a href="vendors.html" class="menu-item">
+                    <span class="menu-icon">🏪</span>
+                    <span class="menu-text">Vendors</span>
+                </a>
+                <a href="customers.html" class="menu-item active">
+                    <span class="menu-icon">👥</span>
+                    <span class="menu-text">Customers</span>
+                </a>
+                <a href="orders.html" class="menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Orders</span>
+                </a>
+                <a href="support.html" class="menu-item">
+                    <span class="menu-icon">🎫</span>
+                    <span class="menu-text">Support</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div class="page-title-header">
+                        <h2>👥 Customer & Delivery Management</h2>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="notification-icon" id="notificationIcon">
+                        <span>🔔</span>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff" alt="Admin" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <a href="#" class="dropdown-item">
+                            <span>👤</span>
+                            <span>Profile</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item" id="logoutDropdown">
+                            <span>🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Customers Content -->
+            <main class="customers-main">
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="totalCustomers">0</h3>
+                            <p>Total Customers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">🚚</div>
+                        <div class="stat-info">
+                            <h3 id="totalPartners">0</h3>
+                            <p>Delivery Partners</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-orange">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-info">
+                            <h3 id="verifiedPartners">0</h3>
+                            <p>Verified Partners</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3 id="pendingVerification">0</h3>
+                            <p>Pending Verification</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" id="customersTab" data-tab="customers">
+                        <span>👥</span>
+                        <span>Customers</span>
+                    </button>
+                    <button class="tab-btn" id="partnersTab" data-tab="partners">
+                        <span>🚚</span>
+                        <span>Delivery Partners</span>
+                    </button>
+                </div>
+
+                <!-- Customers Section -->
+                <div class="tab-content active" id="customersContent">
+                    
+                    <!-- Action Bar -->
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search customers..." id="customerSearchInput">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </div>
+
+                    <!-- Customers Table -->
+                    <div class="content-section">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Contact</th>
+                                        <th>Total Orders</th>
+                                        <th>Total Spent</th>
+                                        <th>Join Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersTableBody">
+                                    <tr>
+                                        <td colspan="6" class="loading-cell">
+                                            <div class="loading-spinner"></div>
+                                            <span>Loading customers...</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Partners Section -->
+                <div class="tab-content" id="partnersContent">
+                    
+                    <!-- Action Bar -->
+                    <div class="action-bar">
+                        <div class="search-filter">
+                            <div class="search-box">
+                                <input type="text" placeholder="Search delivery partners..." id="partnerSearchInput">
+                                <span class="search-icon">🔍</span>
+                            </div>
+                            <select class="filter-select" id="verificationFilter">
+                                <option value="all">All Status</option>
+                                <option value="verified">Verified</option>
+                                <option value="pending">Pending</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Partners Table -->
+                    <div class="content-section">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Partner Name</th>
+                                        <th>Contact</th>
+                                        <th>Vehicle Type</th>
+                                        <th>Deliveries</th>
+                                        <th>Verification</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="partnersTableBody">
+                                    <tr>
+                                        <td colspan="7" class="loading-cell">
+                                            <div class="loading-spinner"></div>
+                                            <span>Loading delivery partners...</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; 2026 BEE Admin Panel. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal" id="customerModal" style="display: none;">
+        <div class="modal-overlay" id="customerOverlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Customer Details</h2>
+                <button class="close-modal" id="closeCustomerModal">✕</button>
+            </div>
+            <div class="modal-body" id="customerModalBody">
+                <!-- Customer details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Partner Details & Verification Modal -->
+    <div class="modal" id="partnerModal" style="display: none;">
+        <div class="modal-overlay" id="partnerOverlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Delivery Partner Details</h2>
+                <button class="close-modal" id="closePartnerModal">✕</button>
+            </div>
+            <div class="modal-body" id="partnerModalBody">
+                <!-- Partner details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Viewer Modal -->
+    <div class="modal" id="documentModal" style="display: none;">
+        <div class="modal-overlay" id="documentOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="documentTitle">Document</h2>
+                <button class="close-modal" id="closeDocumentModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="document-viewer">
+                    <div class="document-placeholder" id="documentPlaceholder">
+                        <span style="font-size: 60px;">📄</span>
+                        <p>Document Preview</p>
+                        <p style="font-size: 13px; color: #888;">In a real application, the actual document would be displayed here</p>
+                    </div>
+                </div>
+                <div class="document-actions">
+                    <button class="verify-doc-btn" id="verifyDocBtn">✓ Verify</button>
+                    <button class="reject-doc-btn" id="rejectDocBtn">✕ Reject</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" style="display: none;">
+        <span class="toast-icon" id="toastIcon">✓</span>
+        <span class="toast-message" id="toastMessage">Success!</span>
+    </div>
+
+    <script src="scripts/customers.js"></script>
+</body>
+</html>

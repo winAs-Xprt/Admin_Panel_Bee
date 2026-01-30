@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - BEE Admin Panel</title>
+    <link rel="stylesheet" href="styles/notifications.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🐝</span>
+                    <span class="logo-text">BEE Admin</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">📁</span>
+                    <span class="menu-text">Categories</span>
+                </a>
+                <a href="vendors.html" class="menu-item">
+                    <span class="menu-icon">🏪</span>
+                    <span class="menu-text">Vendors</span>
+                </a>
+                <a href="customers.html" class="menu-item">
+                    <span class="menu-icon">👥</span>
+                    <span class="menu-text">Customers</span>
+                </a>
+                <a href="orders.html" class="menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Orders</span>
+                </a>
+                <a href="support.html" class="menu-item">
+                    <span class="menu-icon">🎫</span>
+                    <span class="menu-text">Support</span>
+                </a>
+                <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 10px 0;">
+                <a href="notifications.html" class="menu-item active">
+                    <span class="menu-icon">🔔</span>
+                    <span class="menu-text">Notifications</span>
+                </a>
+                <a href="profile.html" class="menu-item">
+                    <span class="menu-icon">👤</span>
+                    <span class="menu-text">My Profile</span>
+                </a>
+                <a href="settings.html" class="menu-item">
+                    <span class="menu-icon">⚙️</span>
+                    <span class="menu-text">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div class="page-title-header">
+                        <h2>🔔 Notifications</h2>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="notification-icon" id="notificationIcon">
+                        <span>🔔</span>
+                        <span class="notification-badge" id="notificationCount">5</span>
+                    </div>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff" alt="Admin" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <a href="profile.html" class="dropdown-item">
+                            <span>👤</span>
+                            <span>Profile</span>
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item" id="logoutDropdown">
+                            <span>🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notifications Content -->
+            <main class="notifications-main">
+                
+                <!-- Notifications Header -->
+                <div class="notifications-header">
+                    <div class="header-actions">
+                        <button class="action-btn" id="markAllReadBtn">
+                            <span>✓</span>
+                            <span>Mark All as Read</span>
+                        </button>
+                        <button class="action-btn danger-btn" id="clearAllBtn">
+                            <span>🗑️</span>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                    <div class="header-stats">
+                        <span id="unreadCount" class="stat-badge">5 Unread</span>
+                        <span id="totalCount" class="stat-badge total">15 Total</span>
+                    </div>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">
+                        <span>📋</span>
+                        <span>All</span>
+                    </button>
+                    <button class="filter-tab" data-filter="orders">
+                        <span>📦</span>
+                        <span>Orders</span>
+                    </button>
+                    <button class="filter-tab" data-filter="support">
+                        <span>🎫</span>
+                        <span>Support</span>
+                    </button>
+                    <button class="filter-tab" data-filter="vendors">
+                        <span>🏪</span>
+                        <span>Vendors</span>
+                    </button>
+                    <button class="filter-tab" data-filter="system">
+                        <span>💻</span>
+                        <span>System</span>
+                    </button>
+                    <button class="filter-tab" data-filter="alerts">
+                        <span>⚠️</span>
+                        <span>Alerts</span>
+                    </button>
+                </div>
+
+                <!-- Notifications List -->
+                <div class="notifications-list" id="notificationsList">
+                    <!-- Notifications will be loaded here dynamically -->
+                    <div class="loading-container">
+                        <div class="loading-spinner"></div>
+                        <p>Loading notifications...</p>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">🔔</div>
+                    <h3>No Notifications</h3>
+                    <p>You're all caught up! No new notifications at the moment.</p>
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; 2026 BEE Admin Panel. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Notification Detail Modal -->
+    <div class="modal" id="notificationModal" style="display: none;">
+        <div class="modal-overlay" id="notificationOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Notification Details</h2>
+                <button class="close-modal" id="closeNotificationModal">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Notification details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary-btn" id="markReadBtn">Mark as Read</button>
+                <button class="modal-btn primary-btn" id="viewDetailsBtn">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" style="display: none;">
+        <span class="toast-icon" id="toastIcon">✓</span>
+        <span class="toast-message" id="toastMessage">Success!</span>
+    </div>
+
+    <script src="scripts/notifications.js"></script>
+</body>
+</html>

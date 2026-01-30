@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BEE Admin Panel</title>
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🐝</span>
+                    <span class="logo-text">BEE Admin</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">📁</span>
+                    <span class="menu-text">Categories</span>
+                </a>
+                <a href="vendors.html" class="menu-item">
+                    <span class="menu-icon">🏪</span>
+                    <span class="menu-text">Vendors</span>
+                </a>
+                <a href="customers.html" class="menu-item">
+                    <span class="menu-icon">👥</span>
+                    <span class="menu-text">Customers</span>
+                </a>
+                <a href="orders.html" class="menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Orders</span>
+                </a>
+                <a href="support.html" class="menu-item">
+                    <span class="menu-icon">🎫</span>
+                    <span class="menu-text">Support</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="searchInput">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="notification-icon" id="notificationIcon">
+                        <span>🔔</span>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff" alt="Admin" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <a href="#" class="dropdown-item">
+                            <span>👤</span>
+                            <span>Profile</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item" id="logoutDropdown">
+                            <span>🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="dashboard-main">
+                
+                <!-- Page Title -->
+                <div class="page-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+
+                <!-- Metrics Cards -->
+                <div class="metrics-grid" id="metricsGrid">
+                    
+                    <!-- Orders Card -->
+                    <div class="metric-card card-blue">
+                        <div class="metric-icon">📦</div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="totalOrders">0</h3>
+                            <p class="metric-label">Total Orders</p>
+                            <div class="metric-change positive">
+                                <span>↑ 12.5%</span>
+                                <span class="change-label">vs last month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Card -->
+                    <div class="metric-card card-green">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="totalRevenue">₹0</h3>
+                            <p class="metric-label">Revenue</p>
+                            <div class="metric-change positive">
+                                <span>↑ 8.2%</span>
+                                <span class="change-label">vs last month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Card -->
+                    <div class="metric-card card-purple">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="totalCustomers">0</h3>
+                            <p class="metric-label">Customers</p>
+                            <div class="metric-change positive">
+                                <span>↑ 5.7%</span>
+                                <span class="change-label">vs last month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vendors Card -->
+                    <div class="metric-card card-orange">
+                        <div class="metric-icon">🏪</div>
+                        <div class="metric-content">
+                            <h3 class="metric-value" id="totalVendors">0</h3>
+                            <p class="metric-label">Active Vendors</p>
+                            <div class="metric-change positive">
+                                <span>↑ 3.1%</span>
+                                <span class="change-label">vs last month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Recent Orders Section -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Recent Orders</h2>
+                        <a href="orders.html" class="view-all-btn">View All →</a>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="recentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Vendor</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders will be inserted here by JavaScript -->
+                                <tr>
+                                    <td colspan="7" class="loading-cell">
+                                        <div class="loading-spinner"></div>
+                                        <span>Loading orders...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; 2026 BEE Admin Panel. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderModal" style="display: none;">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="close-modal" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Order details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>

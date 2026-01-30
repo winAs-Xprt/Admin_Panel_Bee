@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - BEE Admin Panel</title>
+    <link rel="stylesheet" href="styles/settings.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🐝</span>
+                    <span class="logo-text">BEE Admin</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">📁</span>
+                    <span class="menu-text">Categories</span>
+                </a>
+                <a href="vendors.html" class="menu-item">
+                    <span class="menu-icon">🏪</span>
+                    <span class="menu-text">Vendors</span>
+                </a>
+                <a href="customers.html" class="menu-item">
+                    <span class="menu-icon">👥</span>
+                    <span class="menu-text">Customers</span>
+                </a>
+                <a href="orders.html" class="menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Orders</span>
+                </a>
+                <a href="support.html" class="menu-item">
+                    <span class="menu-icon">🎫</span>
+                    <span class="menu-text">Support</span>
+                </a>
+                <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 10px 0;">
+                <a href="profile.html" class="menu-item">
+                    <span class="menu-icon">👤</span>
+                    <span class="menu-text">My Profile</span>
+                </a>
+                <a href="settings.html" class="menu-item active">
+                    <span class="menu-icon">⚙️</span>
+                    <span class="menu-text">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div class="page-title-header">
+                        <h2>⚙️ Settings</h2>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="notification-icon" id="notificationIcon">
+                        <span>🔔</span>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff" alt="Admin" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <a href="profile.html" class="dropdown-item">
+                            <span>👤</span>
+                            <span>Profile</span>
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item" id="logoutDropdown">
+                            <span>🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Settings Content -->
+            <main class="settings-main">
+                
+                <!-- Settings Navigation Tabs -->
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="general">
+                        <span>🎨</span>
+                        <span>General</span>
+                    </button>
+                    <button class="settings-tab" data-tab="notifications">
+                        <span>🔔</span>
+                        <span>Notifications</span>
+                    </button>
+                    <button class="settings-tab" data-tab="security">
+                        <span>🔒</span>
+                        <span>Security</span>
+                    </button>
+                    <button class="settings-tab" data-tab="system">
+                        <span>💻</span>
+                        <span>System</span>
+                    </button>
+                    <button class="settings-tab" data-tab="advanced">
+                        <span>⚡</span>
+                        <span>Advanced</span>
+                    </button>
+                </div>
+
+                <!-- Settings Content Panels -->
+                <div class="settings-content">
+
+                    <!-- General Settings -->
+                    <div class="settings-panel active" id="generalPanel">
+                        
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>🎨 Appearance</h3>
+                                <p>Customize the look and feel of your admin panel</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Theme Mode</label>
+                                        <p>Choose between light and dark theme</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="themeMode" class="setting-select">
+                                            <option value="light">Light</option>
+                                            <option value="dark">Dark</option>
+                                            <option value="auto">Auto</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Sidebar Collapsed</label>
+                                        <p>Start with sidebar collapsed by default</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="sidebarCollapsed">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Language</label>
+                                        <p>Select your preferred language</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="language" class="setting-select">
+                                            <option value="en">English</option>
+                                            <option value="hi">हिन्दी (Hindi)</option>
+                                            <option value="ta">தமிழ் (Tamil)</option>
+                                            <option value="te">తెలుగు (Telugu)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Date Format</label>
+                                        <p>Choose how dates are displayed</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="dateFormat" class="setting-select">
+                                            <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+                                            <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                            <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Time Format</label>
+                                        <p>Choose 12-hour or 24-hour format</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="timeFormat" class="setting-select">
+                                            <option value="12">12 Hour (AM/PM)</option>
+                                            <option value="24">24 Hour</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Notifications Settings -->
+                    <div class="settings-panel" id="notificationsPanel">
+                        
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>🔔 Email Notifications</h3>
+                                <p>Manage your email notification preferences</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>New Orders</label>
+                                        <p>Get notified when new orders are placed</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="emailNewOrders" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Support Tickets</label>
+                                        <p>Receive alerts for new support tickets</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="emailSupportTickets" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Vendor Approvals</label>
+                                        <p>Notify when vendors need approval</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="emailVendorApprovals" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>System Updates</label>
+                                        <p>Get notified about system updates</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="emailSystemUpdates">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>📱 Push Notifications</h3>
+                                <p>Manage browser push notifications</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Enable Push Notifications</label>
+                                        <p>Receive real-time notifications in browser</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="pushEnabled">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Sound Alerts</label>
+                                        <p>Play sound with notifications</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="pushSound" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="settings-panel" id="securityPanel">
+                        
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>🔒 Security Options</h3>
+                                <p>Enhance your account security</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Two-Factor Authentication</label>
+                                        <p>Add an extra layer of security to your account</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn" id="enable2FABtn">Enable 2FA</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Change Password</label>
+                                        <p>Update your account password</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn" id="changePasswordBtn">Change Password</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Session Timeout</label>
+                                        <p>Auto logout after period of inactivity</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="sessionTimeout" class="setting-select">
+                                            <option value="15">15 minutes</option>
+                                            <option value="30">30 minutes</option>
+                                            <option value="60">1 hour</option>
+                                            <option value="120">2 hours</option>
+                                            <option value="0">Never</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Login Alerts</label>
+                                        <p>Get notified of new login attempts</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="loginAlerts" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>📜 Activity Log</h3>
+                                <p>Recent login activity</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-log">
+                                    <div class="log-item">
+                                        <div class="log-icon">✓</div>
+                                        <div class="log-details">
+                                            <p class="log-text">Login successful from <strong>Chrome on Windows</strong></p>
+                                            <span class="log-time">30 Jan 2026, 08:45 PM - Chennai, India</span>
+                                        </div>
+                                    </div>
+                                    <div class="log-item">
+                                        <div class="log-icon">✓</div>
+                                        <div class="log-details">
+                                            <p class="log-text">Login successful from <strong>Safari on iPhone</strong></p>
+                                            <span class="log-time">29 Jan 2026, 10:30 AM - Chennai, India</span>
+                                        </div>
+                                    </div>
+                                    <div class="log-item">
+                                        <div class="log-icon">✓</div>
+                                        <div class="log-details">
+                                            <p class="log-text">Login successful from <strong>Chrome on Windows</strong></p>
+                                            <span class="log-time">28 Jan 2026, 09:15 AM - Chennai, India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- System Settings -->
+                    <div class="settings-panel" id="systemPanel">
+                        
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>💻 System Preferences</h3>
+                                <p>Configure system-wide settings</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Maintenance Mode</label>
+                                        <p>Put the system in maintenance mode</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="maintenanceMode">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Debug Mode</label>
+                                        <p>Enable detailed error logging</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="debugMode">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Cache Duration</label>
+                                        <p>Set cache expiration time</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="cacheDuration" class="setting-select">
+                                            <option value="1">1 hour</option>
+                                            <option value="6">6 hours</option>
+                                            <option value="24">24 hours</option>
+                                            <option value="168">7 days</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Clear Cache</label>
+                                        <p>Clear all cached data</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn danger-btn" id="clearCacheBtn">Clear Cache</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>💾 Data Management</h3>
+                                <p>Backup and export your data</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Backup Data</label>
+                                        <p>Download a backup of all system data</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn" id="backupDataBtn">Download Backup</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Export Reports</label>
+                                        <p>Export system reports as CSV</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn" id="exportReportsBtn">Export CSV</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Advanced Settings -->
+                    <div class="settings-panel" id="advancedPanel">
+                        
+                        <div class="settings-card">
+                            <div class="card-header">
+                                <h3>⚡ Advanced Options</h3>
+                                <p>Developer and advanced configuration</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>API Access</label>
+                                        <p>Enable API access for integrations</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="apiAccess">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>API Key</label>
+                                        <p>Your unique API key for integrations</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn" id="generateApiKeyBtn">Generate API Key</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Webhooks</label>
+                                        <p>Configure webhook endpoints</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn" id="manageWebhooksBtn">Manage Webhooks</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card danger-card">
+                            <div class="card-header">
+                                <h3>⚠️ Danger Zone</h3>
+                                <p>Irreversible actions - proceed with caution</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Reset All Settings</label>
+                                        <p>Restore all settings to default values</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn danger-btn" id="resetSettingsBtn">Reset Settings</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <label>Delete Account</label>
+                                        <p>Permanently delete your account and all data</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <button class="action-btn danger-btn" id="deleteAccountBtn">Delete Account</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Save Settings Button -->
+                <div class="settings-footer">
+                    <button class="save-settings-btn" id="saveSettingsBtn">💾 Save All Settings</button>
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; 2026 BEE Admin Panel. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" style="display: none;">
+        <span class="toast-icon" id="toastIcon">✓</span>
+        <span class="toast-message" id="toastMessage">Success!</span>
+    </div>
+
+    <script src="scripts/settings.js"></script>
+</body>
+</html>

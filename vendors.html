@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Management - BEE Admin Panel</title>
+    <link rel="stylesheet" href="styles/vendors.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🐝</span>
+                    <span class="logo-text">BEE Admin</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">📁</span>
+                    <span class="menu-text">Categories</span>
+                </a>
+                <a href="vendors.html" class="menu-item active">
+                    <span class="menu-icon">🏪</span>
+                    <span class="menu-text">Vendors</span>
+                </a>
+                <a href="customers.html" class="menu-item">
+                    <span class="menu-icon">👥</span>
+                    <span class="menu-text">Customers</span>
+                </a>
+                <a href="orders.html" class="menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Orders</span>
+                </a>
+                <a href="support.html" class="menu-item">
+                    <span class="menu-icon">🎫</span>
+                    <span class="menu-text">Support</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div class="page-title-header">
+                        <h2>🏪 Vendor Management</h2>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="notification-icon" id="notificationIcon">
+                        <span>🔔</span>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff" alt="Admin" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <a href="#" class="dropdown-item">
+                            <span>👤</span>
+                            <span>Profile</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item" id="logoutDropdown">
+                            <span>🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Vendors Content -->
+            <main class="vendors-main">
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">🏪</div>
+                        <div class="stat-info">
+                            <h3 id="totalVendors">0</h3>
+                            <p>Total Vendors</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-info">
+                            <h3 id="activeVendors">0</h3>
+                            <p>Active Vendors</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-orange">
+                        <div class="stat-icon">⏸️</div>
+                        <div class="stat-info">
+                            <h3 id="suspendedVendors">0</h3>
+                            <p>Suspended</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3 id="pendingVendors">0</h3>
+                            <p>Pending Approval</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search vendors..." id="searchInput">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="suspended">Suspended</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                    <button class="add-btn" id="addVendorBtn">
+                        <span>➕</span>
+                        <span>Create Vendor</span>
+                    </button>
+                </div>
+
+                <!-- Vendors Table -->
+                <div class="content-section">
+                    <div class="table-container">
+                        <table class="data-table" id="vendorsTable">
+                            <thead>
+                                <tr>
+                                    <th>Vendor</th>
+                                    <th>Contact</th>
+                                    <th>Products</th>
+                                    <th>Total Orders</th>
+                                    <th>Commission</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vendorsTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading-cell">
+                                        <div class="loading-spinner"></div>
+                                        <span>Loading vendors...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; 2026 BEE Admin Panel. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Add/Edit Vendor Modal -->
+    <div class="modal" id="vendorModal" style="display: none;">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Vendor</h2>
+                <button class="close-modal" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="vendorForm">
+                    <input type="hidden" id="vendorId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="businessName">Business Name *</label>
+                            <input type="text" id="businessName" placeholder="e.g., Fresh Fruits Co." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ownerName">Owner Name *</label>
+                            <input type="text" id="ownerName" placeholder="e.g., Rajesh Kumar" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="e.g., rajesh@freshfruits.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="e.g., +91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Business Address *</label>
+                        <textarea id="address" rows="3" placeholder="Complete business address" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Business Category *</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="groceries">Groceries</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="books">Books</option>
+                                <option value="sports">Sports</option>
+                                <option value="beauty">Beauty</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="commissionRate">Commission Rate (%) *</label>
+                            <input type="number" id="commissionRate" placeholder="e.g., 15" min="0" max="100" step="0.5" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accountNumber">Bank Account Number</label>
+                            <input type="text" id="accountNumber" placeholder="e.g., 1234567890">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ifscCode">IFSC Code</label>
+                            <input type="text" id="ifscCode" placeholder="e.g., SBIN0001234">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vendorStatus">Status *</label>
+                        <select id="vendorStatus" required>
+                            <option value="active">Active</option>
+                            <option value="suspended">Suspended</option>
+                            <option value="pending">Pending Approval</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="submit-btn">
+                            <span id="submitText">Create Vendor</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vendor Details Modal -->
+    <div class="modal" id="detailsModal" style="display: none;">
+        <div class="modal-overlay" id="detailsOverlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Vendor Details</h2>
+                <button class="close-modal" id="closeDetailsModal">✕</button>
+            </div>
+            <div class="modal-body" id="detailsBody">
+                <!-- Vendor details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Commission Settings Modal -->
+    <div class="modal" id="commissionModal" style="display: none;">
+        <div class="modal-overlay" id="commissionOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Commission Rate</h2>
+                <button class="close-modal" id="closeCommissionModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="commissionForm">
+                    <input type="hidden" id="commissionVendorId">
+                    
+                    <div class="form-group">
+                        <label>Vendor Name</label>
+                        <input type="text" id="commissionVendorName" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newCommissionRate">New Commission Rate (%) *</label>
+                        <input type="number" id="newCommissionRate" placeholder="e.g., 15" min="0" max="100" step="0.5" required>
+                    </div>
+
+                    <div class="commission-info">
+                        <p><strong>Current Rate:</strong> <span id="currentRate">0%</span></p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelCommissionBtn">Cancel</button>
+                        <button type="submit" class="submit-btn">Update Commission</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" style="display: none;">
+        <span class="toast-icon" id="toastIcon">✓</span>
+        <span class="toast-message" id="toastMessage">Success!</span>
+    </div>
+
+    <script src="scripts/vendors.js"></script>
+</body>
+</html>

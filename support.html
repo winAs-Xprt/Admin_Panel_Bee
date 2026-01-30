@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Tickets - BEE Admin Panel</title>
+    <link rel="stylesheet" href="styles/support.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🐝</span>
+                    <span class="logo-text">BEE Admin</span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <span class="menu-icon">📁</span>
+                    <span class="menu-text">Categories</span>
+                </a>
+                <a href="vendors.html" class="menu-item">
+                    <span class="menu-icon">🏪</span>
+                    <span class="menu-text">Vendors</span>
+                </a>
+                <a href="customers.html" class="menu-item">
+                    <span class="menu-icon">👥</span>
+                    <span class="menu-text">Customers</span>
+                </a>
+                <a href="orders.html" class="menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span class="menu-text">Orders</span>
+                </a>
+                <a href="support.html" class="menu-item active">
+                    <span class="menu-icon">🎫</span>
+                    <span class="menu-text">Support</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <span>🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <div class="page-title-header">
+                        <h2>🎫 Support & Tickets</h2>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="notification-icon" id="notificationIcon">
+                        <span>🔔</span>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    
+                    <div class="user-profile" id="userProfile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=667eea&color=fff" alt="Admin" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <a href="#" class="dropdown-item">
+                            <span>👤</span>
+                            <span>Profile</span>
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <span>⚙️</span>
+                            <span>Settings</span>
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item" id="logoutDropdown">
+                            <span>🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Support Content -->
+            <main class="support-main">
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">🎫</div>
+                        <div class="stat-info">
+                            <h3 id="totalTickets">0</h3>
+                            <p>Total Tickets</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-yellow">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3 id="openTickets">0</h3>
+                            <p>Open Tickets</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-info">
+                            <h3 id="resolvedTickets">0</h3>
+                            <p>Resolved</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-red">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <h3 id="urgentTickets">0</h3>
+                            <p>Urgent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-tab="all">
+                        <span>📋</span>
+                        <span>All Tickets</span>
+                    </button>
+                    <button class="tab-btn" data-tab="open">
+                        <span>⏳</span>
+                        <span>Open</span>
+                    </button>
+                    <button class="tab-btn" data-tab="in-progress">
+                        <span>🔄</span>
+                        <span>In Progress</span>
+                    </button>
+                    <button class="tab-btn" data-tab="resolved">
+                        <span>✓</span>
+                        <span>Resolved</span>
+                    </button>
+                    <button class="tab-btn" data-tab="closed">
+                        <span>🔒</span>
+                        <span>Closed</span>
+                    </button>
+                </div>
+
+                <!-- Filters Section -->
+                <div class="filters-section">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <label>Search Tickets</label>
+                            <div class="search-box">
+                                <input type="text" placeholder="Search by Ticket ID, Subject..." id="searchInput">
+                                <span class="search-icon">🔍</span>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <select class="filter-select" id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="order">Order Issue</option>
+                                <option value="payment">Payment Issue</option>
+                                <option value="delivery">Delivery Issue</option>
+                                <option value="product">Product Issue</option>
+                                <option value="account">Account Issue</option>
+                                <option value="technical">Technical Issue</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Priority</label>
+                            <select class="filter-select" id="priorityFilter">
+                                <option value="all">All Priorities</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>&nbsp;</label>
+                            <button class="reset-btn" id="resetFilters">Reset Filters</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tickets Table -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h3>Support Tickets</h3>
+                        <div class="results-info" id="resultsInfo">Showing 0 tickets</div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Customer</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketsTableBody">
+                                <tr>
+                                    <td colspan="8" class="loading-cell">
+                                        <div class="loading-spinner"></div>
+                                        <span>Loading tickets...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; 2026 BEE Admin Panel. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Ticket Details Modal -->
+    <div class="modal" id="ticketModal" style="display: none;">
+        <div class="modal-overlay" id="ticketOverlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Ticket Details</h2>
+                <button class="close-modal" id="closeTicketModal">✕</button>
+            </div>
+            <div class="modal-body" id="ticketModalBody">
+                <!-- Ticket details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Reply Modal -->
+    <div class="modal" id="replyModal" style="display: none;">
+        <div class="modal-overlay" id="replyOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reply to Ticket</h2>
+                <button class="close-modal" id="closeReplyModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="replyForm">
+                    <input type="hidden" id="replyTicketId">
+                    
+                    <div class="form-group">
+                        <label>Ticket ID</label>
+                        <input type="text" id="replyTicketIdDisplay" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="replyMessage">Reply Message *</label>
+                        <textarea id="replyMessage" rows="6" placeholder="Type your reply here..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="replyStatus">Update Status</label>
+                        <select id="replyStatus">
+                            <option value="">Keep Current Status</option>
+                            <option value="open">Open</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelReplyBtn">Cancel</button>
+                        <button type="submit" class="submit-btn">Send Reply</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div class="modal" id="statusModal" style="display: none;">
+        <div class="modal-overlay" id="statusOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Ticket Status</h2>
+                <button class="close-modal" id="closeStatusModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="statusForm">
+                    <input type="hidden" id="statusTicketId">
+                    
+                    <div class="form-group">
+                        <label>Ticket ID</label>
+                        <input type="text" id="statusTicketIdDisplay" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Status</label>
+                        <input type="text" id="currentStatus" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newStatus">New Status *</label>
+                        <select id="newStatus" required>
+                            <option value="">Select Status</option>
+                            <option value="open">Open</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statusNotes">Internal Notes (Optional)</label>
+                        <textarea id="statusNotes" rows="3" placeholder="Add internal notes..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelStatusBtn">Cancel</button>
+                        <button type="submit" class="submit-btn">Update Status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" style="display: none;">
+        <span class="toast-icon" id="toastIcon">✓</span>
+        <span class="toast-message" id="toastMessage">Success!</span>
+    </div>
+
+    <script src="scripts/support.js"></script>
+</body>
+</html>
